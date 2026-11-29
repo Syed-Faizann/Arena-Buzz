@@ -378,7 +378,10 @@ export default function ContestPage() {
         localStorage.setItem(`fantasy_submitted_contest_${id}_${curId}`, "true");
       } catch (e) {}
 
-      const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+      const API_URL =
+        process.env.NODE_ENV === "production"
+          ? ""
+          : process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
       try {
         fetch(`${API_URL}/api/contests/${id}/submit`, {
           method: "POST",

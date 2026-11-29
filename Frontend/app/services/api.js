@@ -1,4 +1,7 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API_URL =
+  process.env.NODE_ENV === "production"
+    ? ""
+    : process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export async function request(path, { token, ...options } = {}) {
   const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
