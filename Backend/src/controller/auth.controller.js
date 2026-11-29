@@ -204,7 +204,12 @@ export const logout = async (req, res) => {
         console.error("Session destroy error:", err);
         return res.status(500).json({ message: "Failed to log out" });
       }
-      res.clearCookie("connect.sid");
+      const isProd = process.env.NODE_ENV === "production";
+      res.clearCookie("connect.sid", {
+        httpOnly: true,
+        secure: isProd,
+        sameSite: isProd ? "none" : "lax",
+      });
       return res.status(200).json({ message: "Logged out successfully" });
     });
   } catch (error) {

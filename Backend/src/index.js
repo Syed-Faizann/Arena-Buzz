@@ -20,7 +20,10 @@ import leaderboardRoutes from "./routes/leaderboard.route.js";
 const PORT = process.env.PORT || 5000;
 const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:3000";
 
+const isProd = process.env.NODE_ENV === "production";
+
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(
     cors({
@@ -54,8 +57,8 @@ app.use(
         cookie: {
             maxAge: 1000 * 60 * 60 * 24 * 14,
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax",
+            secure: isProd,
+            sameSite: isProd ? "none" : "lax",
         },
     })
 );
